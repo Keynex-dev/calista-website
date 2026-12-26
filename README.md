@@ -11,8 +11,9 @@ Side A is the clothes, the tape is turned over, Side B is the people, and at the
     npm run preview   # look at the finished site on http://localhost:5198
 
 `dist/` is plain files. Upload it to any host, at the root of a domain or in a sub-folder.
-Once the address is known, change `/og.jpg` in `index.html` to the full address
-(`https://your-domain/og.jpg`), because WhatsApp and Facebook need it for the preview picture.
+Every upload to `main` on GitHub publishes the site on https://vertxgg.github.io/calista-website/
+(`.github/workflows/pages.yml`). If the address changes, change it in `og:image` in `index.html` too,
+because WhatsApp and Facebook need the full address for the preview picture.
 
 ## Change it
 
