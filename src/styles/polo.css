@@ -1,0 +1,48 @@
+/* 1990: one digit and one colour per column. The columns are windows, so they can be any width. */
+.polo { --len: 6.9 }
+.pcol { position: relative; overflow: clip; background: var(--c); color: var(--t) }
+.pcol--white { --c: #f4eadd; --d: #ffffff; --t: var(--ink) }
+.pcol--teal { --c: #a9d5dc; --d: #c3e4e9; --t: var(--ink) }
+.pcol--beige { --c: #eccfb9; --d: #f6e0cf; --t: var(--ink) }
+.pcol--black { --c: #1b1814; --d: #2c2722; --t: var(--cream) }
+.pcol__btn { display: block; width: 100%; height: 100% }
+.pcol__digit { position: absolute; left: 50%; top: 7.5vh; font-weight: 900; font-size: 46vh; line-height: .704; color: var(--d); transform: translateX(-50%) }
+.pcol__man img { transition: opacity 0s }
+.pcol__info b { display: block; font: italic 400 clamp(38px, 4.1vw, 84px)/.9 var(--serif); letter-spacing: -.025em; white-space: nowrap }
+.pcol__info span { display: block; margin: .7em 0 .15em; font-weight: 700 }
+.pcol__info a { display: inline-block; padding: 8px 0; font-weight: 600 }
+
+html:not(.is-motion) .polo__cols { display: grid; grid-template-columns: repeat(4, 1fr) }
+@media (max-aspect-ratio: 6/5) { html:not(.is-motion) .polo__cols { grid-template-columns: 1fr 1fr } }
+html:not(.is-motion) .pcol { aspect-ratio: 9 / 15 }
+html:not(.is-motion) .pcol__man img { position: absolute; left: 50%; bottom: 0; height: 88%; width: auto; transform: translateX(-50%) }
+html:not(.is-motion) .pcol__man img:not([data-pose='front']) { display: none }
+html:not(.is-motion) .pcol__name { position: absolute; left: 14px; top: 14px; font-weight: 700 }
+html:not(.is-motion) .pcol__info { position: absolute; left: 16px; bottom: 14px; color: var(--cream) }
+
+.is-motion .pcol { position: absolute; top: 0; left: 0; height: 100lvh; will-change: transform }
+.is-motion .pcol__inner { position: absolute; inset: 0; will-change: transform }
+.pcol__btn { position: absolute; inset: 0; cursor: pointer; outline-offset: -8px; touch-action: pan-y }
+.is-motion .pcol__man { position: absolute; left: 50%; bottom: -1px; width: calc(82lvh * .533); height: 82lvh; margin-left: calc(82lvh * -.2665); will-change: transform }
+.is-motion .pcol__man img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+.is-motion .pcol__man img.is-on { opacity: 1 }
+.is-motion .pcol__info { position: absolute; left: var(--pad); bottom: calc(var(--safe) + 11vh); opacity: 0; pointer-events: none }
+.is-motion .pcol.is-open .pcol__info { pointer-events: auto }
+.pcol__ring { display: none }
+.is-motion .pcol__ring { position: absolute; right: var(--pad); bottom: calc(var(--safe) + 11vh); display: grid; justify-items: end; gap: 12px; opacity: 0; font-weight: 600; font-size: var(--t-small) }
+.pcol__ring i { display: flex; gap: 7px }
+.pcol__ring i::before { content: none }
+.pcol__ring u { width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .25; transition: opacity .3s }
+.pcol__ring u.is-on { opacity: 1 }
+
+@media (max-aspect-ratio: 6/5) {
+  .is-motion .polo { --base: calc(var(--floor) + 126px); --mh: calc((80svh - 188px) / .8636) }
+  .pcol__digit { top: 9svh }
+  /* a low wall in the column's own colour carries the text, so the shirt stays clear */
+  .is-motion .pcol__inner::after { content: ''; position: absolute; left: -2px; right: -2px; bottom: 0; height: var(--base); background: var(--c) }
+  .is-motion .pcol__man { bottom: calc(var(--base) - .1364 * var(--mh)); height: var(--mh); width: calc(var(--mh) * .533); margin-left: calc(var(--mh) * -.2665) }
+  .is-motion .pcol__info { left: 16px; bottom: var(--floor) }
+  .pcol__info b { font-size: 46px }
+  .pcol__info span { margin-top: .5em }
+  .is-motion .pcol__ring { right: 14px; bottom: calc(var(--floor) + 14px) }
+}

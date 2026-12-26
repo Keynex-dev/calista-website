@@ -1,0 +1,37 @@
+/* The same tee twice, on top of itself. A line you can drag decides which one you see. */
+.split { --len: 3.9 }
+.split__side { position: relative; overflow: clip; display: grid; place-items: end center; background: var(--side); color: var(--word) }
+.split__side--orange { --side: var(--orange); --word: #f8c89c; --copy: var(--ink) }
+.split__side--grey { --side: #33291f; --side: #362c26; --word: #4b3e36; --copy: var(--cream) }
+.split__word { position: absolute; inset: 0; font-weight: 900; font-stretch: 100%; line-height: .704; letter-spacing: -.03em }
+.split__word span { position: absolute; left: 50%; white-space: nowrap }
+html:not(.is-motion) .split .stage { display: grid; grid-template-columns: 1fr 1fr }
+html:not(.is-motion) .split__side { padding-top: 7vh }
+html:not(.is-motion) .split__word { display: none }
+html:not(.is-motion) .split__man { width: min(92%, 520px); height: auto }
+html:not(.is-motion) .split__line { display: none }
+html:not(.is-motion) .split__copy { grid-column: 1 / -1; padding: 8vh var(--pad); background: var(--wall) }
+.split__copy h2 { font-weight: 900; font-stretch: 122%; font-size: clamp(27px, 2.7vw, 58px); line-height: .98; letter-spacing: -.03em }
+.split__copy h2 em { display: block; font-size: 1.42em; letter-spacing: -.025em; line-height: .9 }
+.split__copy p { margin: 1.1em 0 1.4em; max-width: 27ch }
+
+.is-motion .split .stage { background: var(--orange); touch-action: pan-y }
+.is-motion .split__side { position: absolute; inset: 0 }
+.is-motion .split__side--orange .split__word, .is-motion .split__side--grey .split__word { will-change: transform }
+.is-motion .split__man { position: absolute; left: 50%; bottom: -1px; height: 97lvh; width: auto; margin-left: calc(97lvh * -.2933); will-change: transform }
+.is-motion .split__copy { position: absolute; left: var(--pad); bottom: calc(var(--safe) + 11vh); width: min(25vw, 460px); color: var(--copy) }
+.is-motion .split__copy .btn { background: var(--copy); color: var(--side) }
+.split__line { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 0; will-change: transform; cursor: ew-resize; outline-offset: 0 }
+.split__line::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--cream) }
+.split__grip { position: absolute; left: -44px; top: calc(100svh - 24vh); width: 88px; height: 88px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--ink) }
+.split__grip svg { width: 62px; height: 62px; fill: currentColor }
+.split__line:focus-visible { outline: none }
+.split__line:focus-visible .split__grip { outline: 3px solid var(--cream); outline-offset: 5px }
+
+@media (max-aspect-ratio: 6/5) {
+  .is-motion .split__man { --mw: clamp(180px, 90.5svh - 259px, 112vw); height: auto; width: var(--mw); margin-left: calc(var(--mw) / -2); bottom: auto; top: calc(94.8svh - 243px - var(--mw) * .9376) } /* the text covers him from just below the print */
+  .is-motion .split__copy { left: 0; right: 0; bottom: 0; width: auto; padding: 5.2svh var(--pad) calc(var(--floor) + 16px); background: var(--side) }
+  .split__copy h2 { font-size: clamp(min(6.05vw, 23px), 4vw, 42px) } .split__copy h2 em { display: inline }
+  .split__copy p { margin: .5em 0 1em; max-width: none; text-wrap: balance }
+  .split__grip { left: -34px; width: 68px; height: 68px; top: calc(94.8svh - 243px - 50px) } .split__grip svg { width: 48px; height: 48px }
+}

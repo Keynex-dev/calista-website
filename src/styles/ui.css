@@ -1,0 +1,62 @@
+/* ── Loader: the mark fills like a tape, then you fall through its diamond ── */
+.loader { display: none }
+.is-motion .loader { display: block; position: fixed; inset: 0; z-index: 120; overflow: clip; container-type: size }
+.loader__art { width: 100%; height: 100% }
+.loader__night, .loader__lid { fill: var(--ink) }
+.loader__mark { fill: var(--cream) }
+/* A veil slides off the mark. It moves by transform alone, so it stays smooth while the script builds the scenes. */
+.loader__veil { position: absolute; left: calc(50% - 11.6cqmax); top: calc(50% - 6cqmax); width: 23.2cqmax; height: 12cqmax; background: var(--ink); opacity: .87; animation: unveil 2.8s cubic-bezier(.16, .8, .3, 1) both }
+@keyframes unveil { to { transform: translateX(84%) } }
+.is-loading, .is-loading body { overflow: hidden }
+
+/* ── Navigation. Its colour follows the scene behind it ── */
+html { --nav: var(--ink); --deck: var(--ink) }
+[data-tone='cream'] { --nav: var(--cream) }
+[data-tone='off'] { --nav: transparent; --deck: transparent }
+[data-links='cream'] { --links: var(--cream) }
+[data-links='ink'] { --links: var(--ink) }
+[data-deck='cream'] { --deck: var(--cream) }
+.nav { position: fixed; z-index: 60; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: clamp(12px, 1.5vw, 26px) var(--pad); color: var(--nav); transition: color .45s; pointer-events: none }
+.nav > *, .nav__item { pointer-events: auto }
+.nav__mark { display: grid; place-items: center; width: 60px; height: 44px; margin-left: -4px }
+.nav__mark svg { width: 52px; height: 26px; fill: currentColor; transition: opacity .5s, scale .5s var(--out) }
+.nav__links { display: flex; color: var(--links, var(--nav)); transition: color .3s; gap: clamp(6px, 1.4vw, 24px) }
+.nav__item { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-weight: 600; font-size: var(--t-small); font-stretch: 108%; text-decoration: none }
+.is-noname .nav__mark svg { opacity: 0; scale: .4 }
+
+html:not(.is-motion) .nav { position: absolute } /* no tones here, so it stays with the cover */
+
+/* ── Deck: the scroll hint that becomes a tape counter ── */
+.deck { display: none }
+.is-motion .deck { position: fixed; z-index: 60; left: calc(var(--pad) - 6px); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 6px; color: var(--deck); font-weight: 600; font-size: var(--t-small); font-stretch: 108%; transition: color .45s }
+.deck__tape { width: 60px; height: 26px; overflow: visible }
+.deck__pack { fill: currentColor; opacity: .3 }
+.deck__hub { fill: currentColor; transform-box: fill-box; transform-origin: center }
+.deck__title { display: grid; overflow: clip; text-align: left }
+.deck__title span { grid-area: 1 / 1; white-space: nowrap }
+
+/* ── Cursor: a loose reel that trails the pointer and says what it can do ── */
+.cursor { display: none }
+.has-cursor .cursor { --disc: var(--orange); position: fixed; z-index: 110; left: 0; top: 0; width: 0; height: 0; display: grid; place-items: center; pointer-events: none }
+.has-cursor [data-cursor], .has-cursor [data-cursor] * { cursor: none }
+.cursor svg { grid-area: 1 / 1; width: 20px; height: 20px; translate: 20px 22px; fill: var(--nav); opacity: 0; transition: scale .5s var(--out), translate .5s var(--out), opacity .3s, fill .4s }
+.cursor.is-on svg { opacity: .8 }
+dialog .cursor svg { display: none }
+.cursor.on-link svg { scale: 1.7 }
+.cursor::before { content: ''; grid-area: 1 / 1; width: 88px; height: 88px; border-radius: 50%; background: var(--disc); scale: 0; transition: scale .55s var(--out) }
+.cursor__label { grid-area: 1 / 1; font-weight: 700; font-size: 15px; font-stretch: 112%; color: var(--ink); opacity: 0; scale: .5; transition: opacity .2s, scale .5s var(--out) }
+.cursor.on-orange { --disc: var(--cream) }
+.cursor.has-label svg { opacity: 0; scale: 3; translate: 0 0 }
+.cursor.has-label::before, .cursor.has-label .cursor__label { scale: 1; opacity: 1 }
+.cursor.has-label.is-down::before { scale: .82 }
+
+/* ── Fast forward: tape whips across the lens while the page jumps ── */
+.spool { position: fixed; z-index: 100; inset: 0; pointer-events: none; visibility: hidden; overflow: clip }
+.spool i { position: absolute; left: -12vw; right: -12vw; background: var(--tape) }
+
+/* ── Rewind: the page really runs backwards; tape noise rolls over it ── */
+.rewinder { position: fixed; z-index: 95; inset: 0; pointer-events: none; overflow: clip; opacity: 0; transition: opacity .4s }
+.is-rewinding .rewinder { opacity: 1 }
+.rewinder i { position: absolute; left: 0; right: 0; background: var(--cream); mix-blend-mode: difference; opacity: .14; animation: roll linear infinite }
+.rewinder i:nth-child(1) { height: 11vh; animation-duration: .9s } .rewinder i:nth-child(2) { height: 2.5vh; animation-duration: .62s; animation-delay: -.3s } .rewinder i:nth-child(3) { height: 26vh; animation-duration: 1.5s; animation-delay: -.8s; opacity: .07 } .rewinder i:nth-child(4) { height: 5px; animation-duration: .44s; opacity: .4 }
+@keyframes roll { from { transform: translateY(120vh) } to { transform: translateY(-40vh) } }

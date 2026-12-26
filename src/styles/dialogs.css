@@ -1,0 +1,89 @@
+/* ── Tracklist: the paper insert, Side A and Side B ── */
+.insert, .jcard { position: fixed; inset: 0; width: 100%; height: 100%; padding: 0; color: var(--ink) }
+.insert:not([open]), .jcard:not([open]) { display: none }
+.insert::backdrop, .jcard::backdrop { background: transparent }
+.insert__sheet { position: relative; height: 100% }
+.insert__sides { display: grid; grid-template-columns: 1fr 1fr; height: 100%; perspective: 2600px }
+.insert__side { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 4vh; padding: clamp(20px, 2.2vw, 44px) var(--pad) clamp(20px, 3.4vh, 48px); background: var(--cream); backface-visibility: hidden; overflow: clip }
+.insert__side + .insert__side { background: var(--night); color: var(--cream) }
+.insert h2 { overflow: clip; padding-bottom: .2em; font-weight: 800; font-stretch: 112%; font-size: var(--t-body) }
+.insert h2 em { font-size: 1.3em; margin-left: .2em }
+.insert ol { counter-reset: track }
+.insert li a { display: flex; align-items: baseline; gap: .5em; overflow: clip; padding: .05em 0 .1em; font-weight: 900; font-stretch: 100%; font-size: min(4.3vw, 7.3vh); line-height: 1; letter-spacing: -.035em; white-space: nowrap; text-decoration: none; transition: opacity .35s, font-stretch .5s var(--out) }
+.insert li a::before { flex: 0 0 1.5em; content: ''; font: italic 400 .5em/1 var(--serif); letter-spacing: 0 }
+.insert__side:first-child li + li { counter-increment: track }
+.insert__side:first-child li + li a::before { content: 'A' counter(track) }
+.insert__side + .insert__side li { counter-increment: track }
+.insert__side + .insert__side li a::before { content: 'B' counter(track) }
+.insert li a > span { display: inline-block }
+@media (hover: hover) {
+  .insert ol:has(a.is-on) a:not(.is-on) { opacity: .28 }
+  .insert li a:hover { font-stretch: 122% }
+}
+.insert__close { position: absolute; z-index: 5; right: calc(var(--pad) - 8px); top: clamp(12px, 1.5vw, 26px); min-height: 44px; padding: 0 8px; color: var(--cream); font-weight: 600; font-size: var(--t-small); font-stretch: 108% }
+.insert:has(.insert__pic.is-on:not(.is-left)) .insert__close { color: var(--ink) }
+.insert__pic { position: absolute; z-index: 4; top: 0; left: 50%; width: 50%; height: 100%; overflow: clip; pointer-events: none; clip-path: inset(0 0 0 100%); transition: clip-path .7s var(--out) }
+.insert__pic.is-left { left: 0; clip-path: inset(0 100% 0 0) }
+.insert__pic.is-on { clip-path: inset(0) }
+.insert__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0 }
+.insert__pic img.is-on { opacity: 1 }
+@media (max-aspect-ratio: 6/5) {
+  .insert { overflow-y: auto }
+  .insert__sides { grid-template: 1.35fr 1fr / 1fr }
+  .insert li a { font-size: min(8.4vw, max(27px, 6.2svh - 11.5px)); /* thirteen lines, all in view */ padding: .1em 0 .12em; align-items: center }
+  .insert__side { gap: 16px; padding-bottom: 20px }
+  .insert__close { color: var(--ink) }
+  .insert__pic { display: none }
+}
+
+/* ── J-card: cover, spine, liner notes, photo strip ── */
+.jcard { --dim: 1; background: rgb(21 16 13 / calc(var(--dim) * .72)); overflow: clip }
+.jcard__folds { position: relative; display: flex; height: 100%; perspective: 2600px; perspective-origin: 50% 50% }
+.fold { --shade: 0; position: relative; flex: 0 0 auto; height: 100%; transform-origin: 0 50%; backface-visibility: hidden }
+.fold::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: var(--shade); pointer-events: none }
+.fold__face { position: relative; height: 100%; overflow: clip; background: var(--cream) }
+.fold--cover { width: 35vw } .fold--spine { width: 5vw } .fold--sheet { width: 32vw } .fold--strip { width: 28vw }
+.fold--cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30% }
+.fold--spine .fold__face { width: 100%; display: flex; align-items: center; justify-content: space-between; writing-mode: vertical-rl; padding: 24px 0; transition: background .6s, color .6s }
+.fold--spine i { font: italic 400 2.1vw/1 var(--serif); writing-mode: horizontal-tb }
+.fold--spine b { font-weight: 800; font-stretch: 118%; font-size: clamp(13px, 1.15vw, 22px); letter-spacing: -.01em; white-space: nowrap }
+.fold--spine svg { width: 2.6vw; height: 1.3vw; fill: currentColor }
+.fold--sheet .fold__face { overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; padding: clamp(18px, 2.2vw, 44px) 2.2vw clamp(18px, 1.8vw, 34px); scrollbar-width: none }
+.jcard__no { font: italic 400 clamp(54px, 6.6vw, 130px)/.8 var(--serif); letter-spacing: -.03em }
+.jcard h2 { margin-top: .5em; font-weight: 900; font-stretch: 116%; font-size: clamp(25px, 2.25vw, 48px); line-height: 1; letter-spacing: -.035em; text-wrap: balance }
+.jcard__price { margin-top: .7em; font-weight: 700; font-size: var(--t-lead) }
+.jcard__note { margin-top: .7em; max-width: 30em; line-height: 1.38; text-wrap: pretty }
+.jcard__colours { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 1em 0 .5em -2px }
+.jcard__colours button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 2px; font-weight: 600; font-size: var(--t-small) }
+.jcard__colours i { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(21 16 13 / .22); transition: box-shadow .4s var(--out) }
+.jcard__colours [aria-pressed='true'] i { box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--ink) }
+.jcard dl { margin: .8em 0 1.5em; font-size: var(--t-small); line-height: 1.4 }
+.jcard dl div { display: grid; grid-template-columns: 8.2em 1fr; padding: .32em 0 }
+.jcard dt { font-weight: 700 }
+.jcard__buy .btn { width: 100% }
+.jcard__post { margin-top: .9em; font-size: var(--t-small); line-height: 1.42; text-wrap: pretty }
+.jcard__more { display: flex; justify-content: space-between; gap: 20px; margin-top: auto; padding-top: 22px }
+.jcard__more button { min-height: 48px; font-weight: 700; font-size: var(--t-small) }
+.jcard__more button + button { text-align: right }
+.jcard__more span { display: block; font-weight: 500 }
+.fold--strip .fold__face { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; transition: background .6s }
+.fold--strip .fold__face:focus-visible { outline-offset: -4px }
+.fold--strip img { width: 100%; height: auto }
+.fold--strip img:only-child { height: 100%; object-fit: cover }
+.fold--strip .is-cut { width: 86%; margin: 6% auto 0 }
+.fold__face::-webkit-scrollbar { display: none }
+.jcard__close { position: absolute; z-index: 5; right: calc(var(--pad) - 6px); top: clamp(12px, 1.5vw, 26px); min-height: 44px; padding: 0 16px; border-radius: 3px; background: var(--ink); color: var(--cream); font-weight: 600; font-size: var(--t-small); font-stretch: 108% }
+@media (max-aspect-ratio: 6/5) {
+  .jcard { overflow-y: auto; overscroll-behavior: contain }
+  .jcard__folds { display: block; height: auto; perspective-origin: 50% 45svh }
+  .fold { width: 100% !important; height: auto; transform-origin: 50% 0 }
+  .fold--cover { height: min(118vw, 66svh) }
+  .fold--spine { height: 52px } .fold--spine .fold__face { writing-mode: horizontal-tb; padding: 0 var(--pad) }
+  .fold--spine i { font-size: 26px } .fold--spine b { font-size: 13px } .fold--spine svg { width: 36px; height: 18px }
+  .fold--sheet .fold__face { overflow: visible; padding: 26px var(--pad) 24px }
+  .jcard__no { display: none } .jcard h2 { margin-top: 0; font-size: clamp(28px, 8vw, 54px) }
+  .jcard__buy { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(var(--pad) * -1); padding: 10px var(--pad) max(12px, env(safe-area-inset-bottom)); background: var(--cream) }
+  .jcard__more { margin-top: 8px }
+  .fold--strip .fold__face { overflow: visible; height: auto } .fold--strip img:only-child { height: auto }
+  .jcard__close { position: fixed; top: 12px; right: 12px }
+}

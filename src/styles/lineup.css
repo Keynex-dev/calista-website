@@ -1,0 +1,68 @@
+/* One studio, six groups, one long tracking shot. Every photo is hung by its own
+   horizon line (--h), so everybody stands on the same floor. */
+.lineup { --len: 10.4 }
+.lineup .stage { background: var(--wall) }
+.set__wall { background: linear-gradient(#ccb2a0, #e2cab9 34%, #f0e0d3 74%, #f6eae1) }
+.set__floor { background: #a98d77 url('/img/line/floor.avif') 0 0 / auto 100% repeat-x }
+.name { font-weight: 900; line-height: .704; letter-spacing: -.03em; white-space: nowrap; color: #c39c83 }
+.cap__no { font: italic 500 clamp(38px, 4.2vw, 82px)/.8 var(--serif); font-variation-settings: 'opsz' 28 }
+.cap__name { margin-top: .7em; font-weight: 800; font-stretch: 116%; font-size: clamp(19px, 1.5vw, 32px); line-height: 1.08; letter-spacing: -.015em; text-wrap: balance }
+.cap__name a { text-decoration-thickness: 1.5px }
+.cap__note { margin-top: .65em; max-width: 26ch; line-height: 1.36; text-wrap: pretty }
+.cap__price { margin-top: .6em; font-weight: 700 }
+
+/* as a plain page: a shelf you can push sideways */
+html:not(.is-motion) .lineup .stage { padding: 12vh 0 10vh }
+html:not(.is-motion) :is(.set__names, .set__floor, .set__front, .set__wall, .station__near, .lineup__flood) { display: none }
+html:not(.is-motion) .set__track { display: flex; gap: 6vw; overflow-x: auto; padding: 0 var(--pad) 24px; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad) }
+html:not(.is-motion) .station { flex: 0 0 min(78vw, 420px); scroll-snap-align: start }
+html:not(.is-motion) .station__pic img { width: 100%; height: auto; margin-bottom: 18px }
+html:not(.is-motion) .station[data-track='packman'] .station__pic { display: block; mask: linear-gradient(90deg, #000 88%, transparent) }
+
+.is-motion .lineup { --ih: 100lvh; --hz: 70lvh }
+.is-motion .set { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform }
+.set__wall, .set__floor { position: absolute; left: 0 }
+.set__wall { inset: 0 0 auto; height: calc(var(--hz) + 2px) }
+.set__floor { top: var(--hz); height: calc(100lvh - var(--hz)); will-change: transform }
+.is-motion .set__names { position: absolute; inset: 0 }
+.is-motion .name { position: absolute; left: 0; top: 13.5lvh; will-change: transform }
+.is-motion .name { overflow: clip; overflow-clip-margin: .014em }
+.name .c { display: inline-block; will-change: transform }
+.is-motion .set__track { position: absolute; inset: 0; will-change: transform }
+.is-motion .station { --k: 1; position: absolute; left: 0; top: calc(var(--hz) - var(--h) * var(--ih) * var(--k)); width: calc(var(--ih) * .8 * var(--k)); height: calc(var(--ih) * var(--k)) }
+.is-motion .station__pic { position: absolute; inset: 0; display: block }
+.is-motion .station__pic img:first-child { width: 100%; height: 100% }
+.station__near { position: absolute; width: auto; will-change: transform }
+.station[data-track='packman'] { --h: .712 }
+.station[data-track='daily'] { --h: .835; --k: .9 }
+.station[data-track='cassette'] { --h: .711 }
+.station[data-track='soul'] { --h: .691 }
+.station[data-track='pant'] { --h: .7355 }
+.station[data-track='oldschool'] { --h: .696 }
+.is-motion .station[data-track='packman'] .station__near { height: calc(.93 * var(--ih)); left: 78%; top: calc(100lvh - var(--hz) + var(--h) * var(--ih) - .84 * var(--ih)) }
+.is-motion .station[data-track='daily'] .station__near { height: calc(.98 * var(--ih)); left: 78%; top: 21% }
+
+.is-motion .cap { position: absolute; width: clamp(220px, 19vw, 380px); top: calc(var(--h) * var(--ih) * var(--k) - 5vh); transform: translateY(-100%) }
+.is-motion .station[data-track='packman'] .cap { right: 98%; }
+.is-motion .station[data-track='daily'] .cap { right: 78% }
+.is-motion .station[data-track='cassette'] .cap { left: 90% }
+.is-motion .station[data-track='soul'] .cap { left: 96% }
+.is-motion .station[data-track='pant'] .cap { left: 80% }
+.is-motion .station[data-track='oldschool'] .cap { left: 90% }
+
+.set__front { position: absolute; inset: 0; pointer-events: none }
+.pass { position: absolute; left: 0; bottom: -6lvh; height: 128lvh; width: auto; will-change: transform }
+.is-motion .lineup__flood { position: absolute; inset: 0; background: var(--orange); opacity: 0; pointer-events: none }
+
+@media (max-aspect-ratio: 6/5) {
+  .is-motion .lineup { --ih: min(61svh, 134vw); --hz: min(53.5svh, 100svh - 192px - .269 * var(--ih)) }
+  .is-motion .name { top: 10.4svh }
+  .station__near { display: none } /* no room for anyone in front of the captions */
+  .station[data-track='packman'] .station__pic { mask: linear-gradient(90deg, #000 95%, transparent) } /* this photo is cropped here */
+  .is-motion .cap { width: calc(100vw - 2 * var(--pad)); left: calc(50% - var(--aside, 0px)) !important; right: auto !important; top: calc(var(--h) * var(--ih) * var(--k) + .269 * var(--ih)); transform: translateX(-50%); color: var(--ink) }
+  .is-motion .cap__no { position: absolute; right: 0; bottom: 4.5px; font-size: clamp(min(15.4vw, 60px), 10vw, 104px) } /* level with the price, clear of everybody's feet */
+  .cap__name { max-width: 11em; font-size: clamp(min(5.6vw, 21px), 3.5vw, 36px) }
+  .is-motion .cap__name { margin-top: 0 }
+  .cap__note, .cap__price { max-width: 30ch; font-size: clamp(16px, 2.3vw, 23px) }
+}
+@media (max-width: 340px) { .is-motion .cap__no { font-size: 40px } }

@@ -1,0 +1,45 @@
+/* A tape counter the size of the room. The digits sit on real 3D wheels. */
+.story { --len: 7.06 }
+.story .stage { background: #eaf0ee; color: var(--ink) }
+.counter { display: none }
+.story__years { padding: 14vh var(--pad); display: grid; gap: 7vh; max-width: 900px }
+.story__years b { display: block; font-weight: 900; font-size: clamp(90px, 20vw, 260px); line-height: .8; letter-spacing: -.03em }
+.story__years p { margin-top: 1em; font-size: var(--t-lead); line-height: 1.34; max-width: 24em; text-wrap: pretty }
+.noname { padding: 4vh var(--pad) 14vh; display: grid; gap: 24px; justify-items: start }
+.noname__pic { overflow: clip; width: min(70%, 300px); aspect-ratio: .44 }
+.noname__pic img { width: 100%; height: 100%; object-fit: cover }
+.noname__line { font-weight: 900; font-stretch: 118%; font-size: clamp(38px, 5vw, 108px); line-height: .94; letter-spacing: -.035em }
+.noname__line em { display: block; font-size: 1.36em; line-height: .9; letter-spacing: -.035em }
+.noname__text { max-width: 27em; line-height: 1.42; text-wrap: pretty }
+
+@media (min-aspect-ratio: 6/5) { /* the plain page on a wide screen */
+  html:not(.is-motion) .story__years { grid-template-columns: 1fr 1fr; gap: 11vh 4vw; max-width: none }
+  html:not(.is-motion) .story__years b { font-size: min(17.5vw, 340px) }
+  html:not(.is-motion) .noname { grid-template: 1fr auto / min(30vw, 460px) 1fr; column-gap: 4vw }
+  html:not(.is-motion) .noname__pic { grid-row: 1 / 3; width: 100% }
+  html:not(.is-motion) .noname__line { align-self: end }
+}
+
+.is-motion .counter { display: block; position: absolute; inset: 0; padding: 0 var(--pad); transform-origin: 0 0 }
+.drum { position: absolute }
+.drum__wheel { position: absolute; inset: 0; transform-style: preserve-3d }
+.drum b { position: absolute; inset: 0; display: grid; place-content: center; font-weight: 900; line-height: .704; backface-visibility: hidden }
+.is-motion .story__years { padding: 0; max-width: none }
+.is-motion .story__years li { --at: 0; position: absolute; top: calc(var(--under) + 5lvh); left: calc(var(--pad) + var(--at) * (100% - 2 * var(--pad)) / 4); width: calc((100% - 2 * var(--pad)) / 4 - 2vw) }
+.is-motion .story__years li:nth-child(2) { --at: 1 }
+.is-motion .story__years li:nth-child(3) { --at: 2 }
+.is-motion .story__years li:nth-child(4) { --at: 3 }
+.is-motion .story__years b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.is-motion .story__years p { margin: 0 }
+.is-motion .noname { position: absolute; inset: 0; padding: 0; display: block; pointer-events: none }
+.is-motion .noname__pic { position: absolute; left: 53%; top: 12lvh; width: auto; height: 64lvh; will-change: clip-path }
+.is-motion .noname__line { position: absolute; left: var(--pad); bottom: calc(var(--safe) + 11lvh) }
+.is-motion .noname__text { position: absolute; left: calc(53% + 64lvh * .44 + 2vw); bottom: calc(24lvh - .4em); width: min(17vw, 24em); min-width: 190px }
+@media (max-aspect-ratio: 6/5) {
+  .is-motion .story__years li { left: var(--pad); width: auto; right: var(--pad); top: calc(var(--under) + 3.4lvh) }
+  .story__years p { font-size: clamp(21px, 5.7vw, 40px); line-height: 1.24; letter-spacing: -.01em; font-weight: 500 }
+  .is-motion .noname__pic { left: auto; right: var(--pad); top: 11svh; height: 47svh }
+  .is-motion .noname { --fs: min(10.4vw, 5.6svh) }
+  .is-motion .noname__line { bottom: auto; top: 60.5svh; font-size: var(--fs) }
+  .is-motion .noname__text { left: var(--pad); width: auto; right: var(--pad); bottom: auto; top: calc(60.5svh + 2.6 * var(--fs)) }
+}

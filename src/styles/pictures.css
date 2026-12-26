@@ -1,0 +1,36 @@
+/* Black and white, full bleed. Each picture is entered through something in the one before. */
+.pictures { --len: 9.32 }
+.pictures .stage { background: var(--night) }
+.shot { position: relative }
+.shot img { width: 100%; height: auto }
+.shot figcaption { font: italic 400 clamp(44px, 7.4vw, 180px)/.92 var(--serif); letter-spacing: -.035em; color: var(--ink) }
+.shot figcaption span { display: block }
+html:not(.is-motion) .shot { padding: 10vh var(--pad); max-width: 1100px; margin: 0 auto }
+html:not(.is-motion) .shot figcaption { margin-top: 24px; color: var(--cream) }
+@media (min-aspect-ratio: 6/5) { /* a spread: each photo as tall as the screen, its line beside it, left and right in turn */
+  html:not(.is-motion) .shot { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 3vw; max-width: none; padding: 5vh var(--pad) }
+  html:not(.is-motion) .shot img { width: auto; height: 92svh; max-width: 56vw; object-fit: cover }
+  html:not(.is-motion) .shot figcaption { margin: 0; font-size: clamp(38px, 5.6vw, 150px) }
+  html:not(.is-motion) .shot:nth-child(even) { grid-template-columns: 1fr auto }
+  html:not(.is-motion) .shot:nth-child(even) img { order: 2 }
+  html:not(.is-motion) .shot:nth-child(even) figcaption { text-align: right }
+}
+
+.is-motion .shot { position: absolute; inset: 0; visibility: hidden }
+.shot__view { position: absolute; inset: 0; overflow: clip; transform-origin: 0 0; will-change: transform, clip-path }
+.shot__sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform }
+.is-motion .shot__sheet img { position: absolute; inset: 0; width: 100%; height: 100% }
+/* captions sit on the bare studio wall of each photo, in shares of the photo */
+.is-motion .shot figcaption { position: absolute; left: var(--x, 2.2%); top: var(--y, 7.4%); white-space: nowrap; pointer-events: none }
+.is-motion .shot:nth-child(2) figcaption { font-size: 6.6vw; --y: 6% }
+.is-motion .shot:nth-child(2) figcaption span + span { margin-left: 1.1em }
+.is-motion .shot:nth-child(3) figcaption { --x: 4.6% } /* this photo grows towards its right-hand edge */
+.is-motion .shot:nth-child(4) figcaption { font-size: 6.4vw; --y: 6.4% }
+@media (max-aspect-ratio: 6/5) {
+  /* never wider than the bare wall in the photo (lvh), nor than the screen (vw), and below the menu */
+  .is-motion .shot figcaption { top: max(var(--y), 60px); font-size: min(13.4vw, 6.7lvh); --x: 4%; --y: 9.6% }
+  .is-motion .shot:nth-child(2) figcaption { font-size: min(10.6vw, 5.1lvh); --y: 8.4% }
+  .is-motion .shot:nth-child(2) figcaption span + span { margin-left: 0 }
+  .is-motion .shot:nth-child(3) figcaption { font-size: min(11.6vw, 5.1lvh); --x: 5.5%; --y: 10% }
+  .is-motion .shot:nth-child(4) figcaption { font-size: min(10.6vw, 4.4lvh); --y: 7.4% }
+}

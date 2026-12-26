@@ -1,0 +1,32 @@
+/* A picture disc. --r is its radius at full size; everything on it is a share of that. */
+.wheel { --len: 5.36 }
+.wheel .stage { background: var(--orange); color: var(--ink) }
+.wheel__copy h2 { font-weight: 900; font-stretch: 112%; font-size: clamp(36px, 4.7vw, 104px); line-height: 1; letter-spacing: -.04em }
+.wheel__copy p { margin: .5em 0 1.3em; font-size: var(--t-body) }
+html:not(.is-motion) .wheel__copy { padding: 12vh var(--pad) 5vh }
+html:not(.is-motion) .disc__rim { display: flex; gap: 14px; overflow-x: auto; padding: 0 var(--pad) 12vh }
+html:not(.is-motion) .disc__rim li { flex: 0 0 min(60vw, 300px) }
+html:not(.is-motion) .disc__rim img { width: 100%; height: auto }
+
+.is-motion .wheel { z-index: 2 }
+.is-motion .wheel .stage { background: none }
+.is-motion .wheel__back { position: absolute; inset: 0; background: var(--orange) }
+.is-motion .disc { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; touch-action: pan-y; cursor: grab }
+.is-motion .disc:active { cursor: grabbing }
+.disc__card { position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2) }
+.disc__paper { fill: var(--cream) }
+.disc__mark { fill: var(--ink) }
+.disc__print { font-weight: 800; font-size: 17px; font-stretch: 122%; fill: var(--ink); white-space: pre }
+.is-motion .disc__rim li { position: absolute; left: 0; top: 0; transform: rotate(var(--turn)) translateY(calc(var(--r) * -.765)) }
+.is-motion .disc__rim li:hover { z-index: 2 }
+.is-motion .disc__rim a { position: absolute; left: calc(var(--r) * -.125); top: calc(var(--r) * -.15625); width: calc(var(--r) * .25); height: calc(var(--r) * .3125); border-radius: calc(var(--r) * .016); overflow: clip; background: var(--ink); transition: scale .6s var(--out); outline-offset: 5px }
+.is-motion .disc__rim img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--out) }
+@media (hover: hover) {
+  .is-motion .disc__rim a:hover { scale: 1.13 }
+  .is-motion .disc__rim a:hover img { scale: 1.07 }
+}
+.is-motion .wheel__copy { position: absolute; z-index: 1; left: 0; right: 0; top: var(--hub); display: grid; justify-items: center; text-align: center; padding: 0 var(--pad) }
+@media (max-aspect-ratio: 6/5) {
+  .wheel__copy h2 { font-size: min(11.4vw, 6.6svh) }
+  .is-motion .wheel__copy p { max-width: 17em; text-wrap: balance }
+}

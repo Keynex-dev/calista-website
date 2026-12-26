@@ -1,0 +1,15 @@
+/* The four polo colours turn out to be the bars on a cassette label. The tape is turned over. */
+.flip { --len: 4.2 }
+html:not(.is-motion) .flip { display: none }
+.flip .stage { background: var(--wall) }
+.flip__word { position: absolute; left: 50%; top: 50%; white-space: nowrap; line-height: 1; will-change: transform }
+.flip__word em { display: block; font-size: 43vw; letter-spacing: -.05em; line-height: .8; padding: .1em .1em .2em }
+.flip__word--a { color: #dcc0ac }
+.flip__word--b { color: #83959a }
+.flip .stage { perspective: 1800px }
+.flip__card { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d }
+.flip__card > div { position: absolute; inset: 0; display: flex; overflow: clip; backface-visibility: hidden }
+.flip__card > div + div { transform: rotateY(180deg) }
+.flip__card > div > * { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover }
+.flip__card i:nth-child(1) { background: #f4eadd } .flip__card i:nth-child(2) { background: var(--teal) } .flip__card i:nth-child(3) { background: var(--beige) } .flip__card i:nth-child(4) { background: #1b1814 }
+@media (max-aspect-ratio: 6/5) { .flip__word em { font-size: 58vw } }
