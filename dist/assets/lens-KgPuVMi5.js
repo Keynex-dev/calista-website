@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./gl-De6bMsek.js","./index-CTv_OMCQ.js","./index-F0NeDJIE.css"])))=>i.map(i=>d[i]);
+import{t as e,x as t}from"./index-CTv_OMCQ.js";var n=2*Math.tan(16*Math.PI/180),r=e=>t.h/(n*e),i=1.6,a=27/16,o;function s(){return o??=e(()=>import(`./gl-De6bMsek.js`).then(e=>e.createGL()),__vite__mapDeps([0,1,2]),import.meta.url).catch(e=>(console.info(`3D is off:`,e.message),document.documentElement.classList.add(`no-gl`),null))}export{s as a,r as i,n,a as r,i as t};
